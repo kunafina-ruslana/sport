@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4fafe;
+  --text-primary: #222222;
+  --accent-color: #275DA4;
+  --accent-hover: #091358;
+  --border-color: #e0e0e0;
+  --error-color: #dc3545;
+  --success-color: #28a745;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #222222;
+  --bg-secondary: #333333;
+  --text-primary: #ffffff;
+  --accent-color: #B40023;
+  --accent-hover: #710004;
+  --border-color: #444444;
+}
+
+body {
+  font-family: "Raleway", sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.success {
+  color: var(--success-color);
+}
+input.error-input, 
+textarea.error-input, 
+select.error-input {
+  border-color: var(--error-color) !important;
+  outline: none;
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 14px;
+  margin-top: 5px;
+  display: block;
+}
+
+small {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Адаптивные стили для всех страниц */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  h1 {
+    font-size: 28px !important;
+  }
+  
+  h2 {
+    font-size: 24px !important;
+  }
+  
+  .btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    width: 100%;
+  }
+}
+
+/* Стили для карточек на мобильных */
+@media (max-width: 768px) {
+  .workouts-grid,
+  .exercises-grid,
+  .favorites-grid {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+  
+  .workout-card,
+  .exercise-card,
+  .favorite-card {
+    margin: 0;
+  }
+  
+  .workout-image,
+  .exercise-image,
+  .favorite-image {
+    height: 180px !important;
+  }
+}
+
+/* Стили для фильтров на мобильных */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  
+  .filters input,
+  .filters select {
+    width: 100% !important;
+  }
+}
+
+/* Стили для форм на мобильных */
+@media (max-width: 768px) {
+  .form-container {
+    padding: 20px !important;
+    margin: 10px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+/* Стили для таблиц на мобильных */
+@media (max-width: 768px) {
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 600px;
+  }
+}
+
+/* Стили для графиков на мобильных */
+@media (max-width: 768px) {
+  .chart {
+    padding: 10px !important;
+    margin: 10px 0;
+  }
+  
+  .recharts-wrapper {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* Стили для модальных окон на мобильных */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95% !important;
+    padding: 20px !important;
+    margin: 10px;
+    max-height: 90vh;
+  }
+  
+  .modal-video {
+    height: auto;
+    max-height: 40vh;
+  }
+}
+
+/* Стили для профиля на мобильных */
+@media (max-width: 768px) {
+  .tabs {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  
+  .tab {
+    flex: 1 1 calc(50% - 5px);
+    text-align: center;
+    padding: 12px 5px !important;
+    font-size: 14px !important;
+  }
+  
+  .stats {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  
+  .profile-info,
+  .form {
+    padding: 20px !important;
+  }
+}
+
+/* Стили для плеера тренировки на мобильных */
+@media (max-width: 768px) {
+  .workout-player {
+    padding: 10px !important;
+  }
+  
+  .rest-screen {
+    padding: 30px 20px !important;
+  }
+  
+  .timer {
+    font-size: 48px !important;
+  }
+  
+  .exercise-controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .exercise-controls button {
+    width: 100%;
+  }
+  
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Дополнительные стили для админ панели */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-stat-card {
+  background-color: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: transform 0.3s;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.admin-stat-icon {
+  color: var(--accent-color);
+}
+
+.admin-stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin: 5px 0 0;
+}
+
+/* Мобильные стили для админ панели */
+@media (max-width: 768px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 15px;
+  }
+  
+  .admin-stat-card {
+    padding: 15px;
+  }
+  
+  .admin-stat-value {
+    font-size: 20px;
+  }
+  
+  .admin-mobile-menu-button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    margin: 0 15px 20px;
+  }
+  
+  .admin-mobile-menu {
+    margin: 0 15px 20px;
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+  
+  .admin-mobile-tab {
+    width: 100%;
+    padding: 15px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .admin-mobile-tab:last-child {
+    border-bottom: none;
+  }
+  
+  .admin-mobile-tab:hover,
+  .admin-mobile-tab.active {
+    background-color: var(--accent-color);
+    color: white;
+  }
+  
+  .admin-table-container {
+    padding: 10px;
+    margin: 0 15px;
+    overflow-x: auto;
+  }
+  
+  .admin-table {
+    min-width: 100%;
+  }
+  
+  .admin-table th {
+    display: none;
+  }
+  
+  .admin-table td {
+    display: block;
+    text-align: right;
+    padding: 10px;
+    padding-left: 50%;
+    position: relative;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .admin-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+  }
+  
+  .admin-table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-primary);
+  }
+  
+  .admin-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  
+  .admin-comment-cell {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .admin-mobile-tab {
+    font-size: 14px;
+  }
+}
